@@ -1,0 +1,388 @@
+:root {
+    --gta-green: #1b5e20;
+    --gta-neon-green: #00e676;
+    --hud-bg: rgba(0, 0, 0, 0.65);
+    --glass-bg: rgba(15, 23, 42, 0.45);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --neon-blue: #00f0ff;
+    --neon-pink: #ff007f;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #050505;
+    color: #fff;
+}
+
+/* OYUN CANVAS */
+#gameCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    display: block;
+}
+
+/* CAM PANEL (GLASSMORPHISM) */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* ANA MENÜ STİLLERİ */
+.menu-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-left: 8%;
+}
+
+.menu-bg-animation {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 100%);
+    z-index: -1;
+}
+
+.game-title {
+    font-size: 5rem;
+    font-weight: 900;
+    letter-spacing: -2px;
+    text-shadow: 0 0 20px rgba(255,255,255,0.2);
+    margin-bottom: 0px;
+}
+
+.game-title .roman-numeral {
+    color: var(--gta-neon-green);
+    text-shadow: 0 0 15px var(--gta-green);
+}
+
+.game-subtitle {
+    font-size: 1rem;
+    letter-spacing: 6px;
+    color: #aaa;
+    margin-bottom: 40px;
+}
+
+.menu-layout {
+    display: flex;
+    gap: 40px;
+}
+
+.menu-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.menu-btn {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--glass-border);
+    color: #ccc;
+    padding: 14px 30px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-align: left;
+    width: 280px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-radius: 4px;
+}
+
+.menu-btn:hover, .menu-btn.active {
+    background: #fff;
+    color: #000;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+    transform: translateX(10px);
+}
+
+.menu-info-panel {
+    width: 350px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.live-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--gta-neon-green);
+    font-weight: bold;
+}
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--gta-neon-green);
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+}
+
+/* YÜKLEME EKRANI */
+.loading-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 60px;
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 6px;
+    background: #222;
+    border-radius: 3px;
+    margin-top: 15px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: var(--gta-neon-green);
+    box-shadow: 0 0 10px var(--gta-neon-green);
+    transition: width 0.1s linear;
+}
+
+.loading-tip {
+    margin-top: 10px;
+    color: #888;
+    font-size: 0.9rem;
+}
+
+/* HUD TASARIMI */
+.hud-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none; /* Altındaki canvas tıklamalarını engellemesin */
+}
+
+.hud-container * {
+    pointer-events: auto; /* HUD ögeleri tıklanabilsin */
+}
+
+.hud-right-top {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.money-display {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #4caf50;
+    text-shadow: 2px 2px 0px #000;
+}
+
+.status-bars {
+    display: flex;
+    gap: 8px;
+}
+
+.bar-container {
+    width: 100px;
+    height: 10px;
+    border: 1px solid #000;
+    background: rgba(0,0,0,0.5);
+}
+
+.bar-fill {
+    height: 100%;
+    width: 100%;
+}
+
+.health-fill { background: #e53935; }
+.armor-fill { background: #1e88e5; }
+
+.weapon-card {
+    padding: 8px 16px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.wanted-stars {
+    font-size: 1.5rem;
+    color: #ffb300;
+    text-shadow: 1px 1px 2px #000;
+}
+
+.hud-left-bottom {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+}
+
+.environment-info {
+    padding: 10px 15px;
+    font-weight: bold;
+    display: flex;
+    gap: 15px;
+    font-size: 0.9rem;
+}
+
+/* AKILLI TELEFON */
+.phone-container {
+    position: absolute;
+    bottom: -20px;
+    right: 40px;
+    width: 250px;
+    height: 460px;
+    background: #111;
+    border: 4px solid #333;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.phone-minimized {
+    transform: translateY(420px);
+}
+
+.phone-screen {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2540&auto=format&fit=crop') center/cover;
+    padding: 10px;
+    position: relative;
+}
+
+.phone-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 1px 1px 2px #000;
+    margin-bottom: 15px;
+}
+
+.phone-apps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.app-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 1.8rem;
+    cursor: pointer;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 8px 0;
+    border-radius: 12px;
+    transition: transform 0.2s;
+}
+
+.app-icon:hover { transform: scale(1.1); }
+.app-icon span {
+    font-size: 0.65rem;
+    color: #fff;
+    margin-top: 4px;
+    font-weight: 600;
+}
+
+.phone-app-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 15, 30, 0.95);
+    padding: 15px;
+    z-index: 55;
+    display: flex;
+    flex-direction: column;
+}
+
+.phone-back-btn {
+    background: #333;
+    color: white;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 4px;
+    align-self: flex-start;
+    font-size: 0.75rem;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+#appBody {
+    flex: 1;
+    font-size: 0.8rem;
+    overflow-y: auto;
+}
+
+.phone-home-button {
+    width: 40px;
+    height: 10px;
+    background: #555;
+    margin: 6px auto;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* DİĞER AYARLAR */
+.submenu-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 80;
+}
+.submenu-content { padding: 30px; width: 400px; }
+.hidden { display: none !important; }
+
+@keyframes pulse {
+    0% { opacity: 0.4; transform: scale(0.9); }
+    50% { opacity: 1; transform: scale(1.1); }
+    100% { opacity: 0.4; transform: scale(0.9); }
+}

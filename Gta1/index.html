@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PLAY THEFT AUTO 5 (PTA V)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="gameCanvas"></canvas>
+
+    <div id="mainMenu" class="menu-overlay">
+        <div class="menu-bg-animation"></div>
+        <div class="menu-content">
+            <h1 class="game-title">PTA <span class="roman-numeral">V</span></h1>
+            <p class="game-subtitle">LOS SANTOS BROWSER CHRONICLES</p>
+            
+            <div class="menu-layout">
+                <nav class="menu-navigation">
+                    <button class="menu-btn active" onclick="uiManager.startGame()">OYUNA BAŞLA</button>
+                    <button class="menu-btn" onclick="uiManager.loadGame()">DEVAM ET</button>
+                    <button class="menu-btn" onclick="uiManager.showSubMenu('savedGames')">YENİ OYUN</button>
+                    <button class="menu-btn" onclick="uiManager.showSubMenu('settings')">AYARLAR</button>
+                    <button class="menu-btn" onclick="uiManager.showSubMenu('mapEditor')">HARİTA EDİTÖRÜ</button>
+                    <button class="menu-btn" onclick="uiManager.showSubMenu('stats')">İSTATİSTİKLER</button>
+                </nav>
+
+                <div class="menu-info-panel glass-panel">
+                    <h3>SON GELİŞMELER</h3>
+                    <p>Şehirde çete savaşları kızışıyor. Finans merkezindeki bankalar alarm durumunda. Polis devriyeleri artırıldı!</p>
+                    <div class="live-status">
+                        <span class="pulse-dot"></span> SİMÜLASYON AKTİF (60 FPS)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="loadingScreen" class="loading-overlay hidden">
+        <div class="loading-bg"></div>
+        <div class="loading-content">
+            <h2 id="loadingTitle">LOS SANTOS YÜKLENİYOR...</h2>
+            <div class="progress-bar-container">
+                <div id="progressBar" class="progress-bar"></div>
+            </div>
+            <div id="loadingTip" class="loading-tip">İpucu: Polisten kaçmak için ara sokakları ve tünelleri kullanın.</div>
+        </div>
+    </div>
+
+    <div id="gameHUD" class="hud-container hidden">
+        <div class="hud-right-top">
+            <div class="money-display" id="hudMoney">$000,000,000</div>
+            <div class="status-bars">
+                <div class="bar-container health-bg"><div id="barHealth" class="bar-fill health-fill"></div></div>
+                <div class="bar-container armor-bg"><div id="barArmor" class="bar-fill armor-fill"></div></div>
+            </div>
+            <div class="weapon-card glass-panel">
+                <span id="hudWeaponName">YUMRUK</span>
+                <span id="hudAmmo" class="hidden">99/99</span>
+            </div>
+            <div class="wanted-stars" id="wantedStars">
+                <span class="star">☆</span><span class="star">☆</span><span class="star">☆</span><span class="star">☆</span><span class="star">☆</span>
+            </div>
+        </div>
+
+        <div class="hud-left-bottom">
+            <div class="environment-info glass-panel">
+                <span id="hudTime">12:00</span>
+                <span id="hudWeather">GÜNEŞLİ</span>
+            </div>
+        </div>
+
+        <div id="smartphone" class="phone-container phone-minimized">
+            <div class="phone-screen">
+                <div class="phone-header">
+                    <span id="phoneTime">12:00</span>
+                    <div class="phone-icons">📶 🔋</div>
+                </div>
+                <div class="phone-apps" id="phoneApps">
+                    <div class="app-icon" onclick="uiManager.openApp('map')">🗺️<span>Harita</span></div>
+                    <div class="app-icon" onclick="uiManager.openApp('messages')">💬<span>Mesajlar</span></div>
+                    <div class="app-icon" onclick="uiManager.openApp('bank')">🏦<span>Banka</span></div>
+                    <div class="app-icon" onclick="uiManager.openApp('jobs')">💼<span>Görevler</span></div>
+                </div>
+                <div id="phoneAppContent" class="phone-app-content hidden">
+                    <button class="phone-back-btn" onclick="uiManager.closeApp()">Geri</button>
+                    <div id="appBody"></div>
+                </div>
+            </div>
+            <div class="phone-home-button" onclick="uiManager.togglePhone()"></div>
+        </div>
+    </div>
+
+    <div id="settingsMenu" class="submenu-overlay hidden">
+        <div class="glass-panel submenu-content">
+            <h2>AYARLAR</h2>
+            <hr>
+            <label>Grafik Kalitesi: 
+                <select id="settingGraphics"><option>Ultra (60 FPS)</option><option>Orta</option><option>Düşük</option></select>
+            </label>
+            <br><br>
+            <label>Ses Seviyesi: <input type="range" min="0" max="100" value="80"></label>
+            <br><br>
+            <button class="menu-btn" onclick="uiManager.hideSubMenu('settings')">KAPAT</button>
+        </div>
+    </div>
+
+    <script src="src/map.js"></script>
+    <script src="src/ai.js"></script>
+    <script src="src/UI.js"></script>
+</body>
+</html>
